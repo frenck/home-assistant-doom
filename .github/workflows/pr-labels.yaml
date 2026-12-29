@@ -1,16 +1,16 @@
 ---
 name: PR labels
 
-on: # zizmor: ignore[dangerous-triggers]
-  pull_request_target:
+on:
+  pull_request:
     types:
       - opened
       - labeled
       - unlabeled
       - synchronize
 
-permissions:
-  pull-requests: read
+# The action reads the labels from the event payload, so it needs no token.
+permissions: {}
 
 jobs:
   verify:
@@ -18,12 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 🏷 Verify PR has a valid label
-        # zizmor: ignore[unpinned-uses]
-        uses: jesusvasquez333/verify-pr-label-action@657d111bbbe13e22bbd55870f1813c699bde1401 # v1.4.0
+        uses: ludeeus/action-require-labels@be19cd7f04c6fad46a85336f9e9cebdf961807bb # 2.0.0
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          valid-labels: >-
+          labels: >-
             breaking-change, bugfix, dependency, documentation,
             enhancement, performance, refactor
-          pull-request-number: ${{ github.event.pull_request.number }}
-          disable-reviews: true
